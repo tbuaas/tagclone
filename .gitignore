@@ -75,3 +75,5 @@ unity_create.log
 # Build/test logs
 *.log
 TestResults.xml
+EditTestResults.xml
+PlayTestResults.xml

@@ -10,10 +10,11 @@ namespace TagGame.Editor
     public class SpriteImportSettings : AssetPostprocessor
     {
         private const string PlayerSpritePath = "Assets/Sprites/Players/";
+        private const string ResourcesSpritePath = "Assets/Resources/Sprites/Players/";
 
         private void OnPreprocessTexture()
         {
-            if (!assetPath.StartsWith(PlayerSpritePath))
+            if (!assetPath.StartsWith(PlayerSpritePath) && !assetPath.StartsWith(ResourcesSpritePath))
                 return;
 
             var importer = (TextureImporter)assetImporter;
