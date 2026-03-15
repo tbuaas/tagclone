@@ -71,3 +71,7 @@ ehthumbs.db
 
 # Unity creation log
 unity_create.log
+
+# Build/test logs
+*.log
+TestResults.xml

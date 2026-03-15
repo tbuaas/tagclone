@@ -76,31 +76,23 @@ namespace TagGame.Player
         private void InitializeAnimator()
         {
             int index = controller.Index;
-            string skinName;
-            bool needsTint = false;
-            Color tintColor = Color.white;
+            // All 10 skins have their own pre-generated sprite sheets
+            string skinName = GameConstants.ALL_SKIN_NAMES[index % GameConstants.ALL_SKIN_NAMES.Length];
 
-            if (index < GameConstants.BASE_SKIN_NAMES.Length)
+            if (!animator.Initialize(skinName))
             {
-                // Base skins have their own sprite sheets
-                skinName = GameConstants.BASE_SKIN_NAMES[index];
-            }
-            else
-            {
-                // Generated skins use blue base with color tinting
-                skinName = "blue";
-                needsTint = true;
-                int tintIndex = index - GameConstants.BASE_SKIN_NAMES.Length;
-                if (tintIndex >= 0 && tintIndex < GameConstants.EXTRA_SKIN_TINT_COLORS.Length)
-                    tintColor = GameConstants.EXTRA_SKIN_TINT_COLORS[tintIndex];
-            }
-
-            animator.Initialize(skinName);
-
-            if (needsTint)
-            {
-                animator.SetTintColor(tintColor);
-                baseColor = tintColor;
+                // Fallback: try blue base with runtime tinting
+                Debug.LogWarning($"PlayerVisual: Failed to load skin '{skinName}', falling back to blue");
+                animator.Initialize("blue");
+                if (index >= GameConstants.BASE_SKIN_NAMES.Length)
+                {
+                    int tintIndex = index - GameConstants.BASE_SKIN_NAMES.Length;
+                    if (tintIndex >= 0 && tintIndex < GameConstants.EXTRA_SKIN_TINT_COLORS.Length)
+                    {
+                        animator.SetTintColor(GameConstants.EXTRA_SKIN_TINT_COLORS[tintIndex]);
+                        baseColor = GameConstants.EXTRA_SKIN_TINT_COLORS[tintIndex];
+                    }
+                }
             }
         }
 

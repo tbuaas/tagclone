@@ -1,0 +1,21 @@
+{
+    "name": "TagGame.UI",
+    "rootNamespace": "TagGame.UI",
+    "references": [
+        "TagGame.Core",
+        "TagGame.Player",
+        "TagGame.Input",
+        "TagGame.World",
+        "TagGame.Camera",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
