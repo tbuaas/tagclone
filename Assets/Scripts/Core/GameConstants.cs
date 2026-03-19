@@ -36,6 +36,12 @@ namespace TagGame.Core
         public const float WORLD_WIDTH = 6000f;
         public const float WORLD_HEIGHT = 2500f;
 
+        // Play area boundaries (inner edges of walls — all maps share these)
+        // Left wall: center=331, rotated 90°, h=1547 → right edge = 331 + 1547/2 ≈ 1105
+        // Right wall: center=5720, rotated 270°, h=1665 → left edge = 5720 - 1665/2 ≈ 4888
+        public const float PLAY_AREA_LEFT = 1105f;
+        public const float PLAY_AREA_RIGHT = 4888f;
+
         // Tag mechanics
         public const float TAG_COOLDOWN = 1.5f;
         public const float TAG_RADIUS = 70f;

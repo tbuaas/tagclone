@@ -103,6 +103,18 @@ namespace TagGame.Player
             X += VX * dt;
             ResolveHorizontalCollisions(solidPlatforms);
 
+            // --- Clamp to play area boundaries (walls are rotated, skip AABB) ---
+            if (X < GameConstants.PLAY_AREA_LEFT)
+            {
+                X = GameConstants.PLAY_AREA_LEFT;
+                if (VX < 0) VX = 0;
+            }
+            if (X + Width > GameConstants.PLAY_AREA_RIGHT)
+            {
+                X = GameConstants.PLAY_AREA_RIGHT - Width;
+                if (VX > 0) VX = 0;
+            }
+
             // --- Vertical collision ---
             float prevY = Y;
             Y += VY * dt;
